@@ -63,6 +63,25 @@ p{margin:0}
 
 .transport{font-size:13px;color:var(--card-mute);line-height:2.2;text-align:center;max-width:300px}
 .s1{height:44px}.s2{height:56px}
+
+.reveal-item{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 0.7s cubic-bezier(0.22,1,0.36,1),
+              transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  will-change:opacity,transform;
+}
+.reveal-item.is-revealed{
+  opacity:1;
+  transform:translateY(0);
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal-item{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
 </style>
 </head>
 <body>
@@ -80,7 +99,7 @@ p{margin:0}
   <p class="names">陈容丹<i>&amp;</i>刘昊昕</p>
   <div class="s2"></div>
   <p class="num date">2027.01.02</p>
-  <p class="mute">农历冬月廿五　星期六</p>
+  <p class="mute">农历冬月廿五 星期六</p>
   <div class="s2"></div>
   <div class="sep"></div>
   <div class="s2"></div>
@@ -112,6 +131,61 @@ p{margin:0}
 
   <p class="transport">教堂至花家怡园提供大巴<br>自驾停车：教堂对面 / 花家怡园附近</p>
 </section>
+
+<script>
+  (function () {
+    const card = document.querySelector('.card');
+    if (!card) return;
+
+    const targets = card.querySelectorAll(
+      'p, h1, h2, h3, tr, .item, [class*="time"], [class*="row"], [class*="title"], [class*="couple"], [class*="date"]'
+    );
+
+    const list = targets.length
+      ? Array.from(targets).filter((el) => !el.querySelector('p, h1, h2, h3, tr'))
+      : Array.from(card.children);
+
+    list.forEach((el, idx) => {
+      el.classList.add('reveal-item');
+      el.style.transitionDelay = Math.min(idx * 70, 900) + 'ms';
+    });
+
+    const revealEl = (el) => el.classList.add('is-revealed');
+
+    const checkVisible = () => {
+      const fold = window.scrollY + window.innerHeight + 40;
+      list.forEach((el) => {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top < fold) {
+          revealEl(el);
+        }
+      });
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      list.forEach(revealEl);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealEl(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: '0px 0px 20px 0px' }
+    );
+
+    list.forEach((el) => observer.observe(el));
+
+    window.addEventListener('scroll', checkVisible, { passive: true });
+    window.addEventListener('resize', checkVisible, { passive: true });
+    setTimeout(checkVisible, 200);
+  })();
+</script>
 
 </main>
 </body>
