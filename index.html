@@ -42,10 +42,11 @@ main{width:min(100%,480px);margin:0 auto}
 p{margin:0}
 .num{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:.1em}
 
-.hero{height:100svh;min-height:560px;overflow:hidden;background:#6e2a20}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#6e2a20}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:45% 50%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(to bottom,rgba(110,42,32,0) 0%,#6e2a20 100%);pointer-events:none}
 
-.card{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 32px;background:var(--card-bg);color:var(--card-ink)}
+.card{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 32px;background:linear-gradient(180deg,#5e2219 0%,#6e2a20 45%,#63251c 100%);color:var(--card-ink)}
 .t{font:500 14px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--card-accent);text-transform:uppercase;padding-left:.42em}
 .card .mute{color:var(--card-mute)}
 .names{font-size:22px;font-weight:400;letter-spacing:.3em;display:flex;align-items:center;justify-content:center;gap:16px}
