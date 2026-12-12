@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<!-- 微信 / QQ 内置浏览器全屏显示 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="婚礼请柬">
+<meta name="application-name" content="婚礼请柬">
+<meta name="browsermode" content="application">
+<meta name="x5-fullscreen" content="true">
+<meta name="x5-page-mode" content="app">
+<meta name="full-screen" content="yes">
+<meta name="screen-orientation" content="portrait">
+<meta name="msapplication-tap-highlight" content="no">
+<title>陈容丹 & 刘昊昕 · 婚礼请柬</title>
+<meta name="description" content="诚邀您见证我们的婚礼 · 2027年1月2日">
+<meta name="robots" content="noindex,nofollow">
+<!-- OG: 微信分享卡片 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="刘昊昕 & 陈容丹 · 婚礼请柬">
+<meta property="og:description" content="诚邀您见证我们的婚礼 · 2027年1月2日 · 北京">
+<meta property="og:image" content="https://rubychen25.github.io/liu-chen-wedding-invite/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#6e2a20" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#6e2a20" media="(prefers-color-scheme: dark)">
+<style>
+@font-face{font-family:'Noto Serif SC';font-weight:300;font-style:normal;font-display:swap;src:url(fonts/noto-serif-sc-300.woff2) format('woff2'),url(fonts/noto-serif-sc-300.woff) format('woff')}
+@font-face{font-family:'Noto Serif SC';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/noto-serif-sc-400.woff2) format('woff2'),url(fonts/noto-serif-sc-400.woff) format('woff')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2'),url(fonts/cormorant-garamond-latin-500-normal.woff) format('woff')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2'),url(fonts/cormorant-garamond-latin-500-italic.woff) format('woff')}
+
+:root{--card-bg:#6e2a20;--card-ink:#f0e6da;--card-mute:#c8b5a6;--card-accent:#e0c9b4;--card-line:rgba(224,201,180,.25)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f0e8;color:var(--card-ink);font:15px/2 "Noto Serif SC","Songti SC","STSong",serif;font-weight:300;letter-spacing:.08em;-webkit-font-smoothing:antialiased}
+main{width:min(100%,480px);margin:0 auto}
+p{margin:0}
+.num{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:.1em}
+
+/* ── 首屏照片 ── */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#6e2a20}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:45% 50%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(to bottom,rgba(110,42,32,0) 0%,#6e2a20 100%);pointer-events:none}
+
+/* 下滑提示箭头 */
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;animation:hint-bounce 2.4s ease-in-out infinite;opacity:.7}
+.scroll-hint svg{width:28px;height:28px;stroke:var(--card-ink);stroke-width:1.5;fill:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+@keyframes hint-bounce{0%,100%{transform:translateX(-50%) translateY(0);opacity:.7}50%{transform:translateX(-50%) translateY(8px);opacity:.4}}
+
+/* ── 请柬卡片 ── */
+.card{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 32px;background:linear-gradient(180deg,#5e2219 0%,#6e2a20 45%,#63251c 100%);color:var(--card-ink)}
+.t{font:500 14px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--card-accent);text-transform:uppercase;padding-left:.42em}
+.card .mute{color:var(--card-mute)}
+.names{font-size:22px;font-weight:400;letter-spacing:.3em;display:flex;align-items:center;justify-content:center;gap:16px}
+.names i{font:italic 500 20px/1 "Cormorant Garamond",serif;color:var(--card-accent);letter-spacing:0}
+.date{font-size:28px;line-height:1.4}
+.sep{width:0;height:1px;background:var(--card-line);margin:0 auto;transition:width .8s cubic-bezier(.25,.46,.45,.94)}
+.sep.revealed{width:40px}
+.group-label{font-size:17px;font-weight:400;letter-spacing:.2em}
+.group-venue{font:500 15px/1.6 "Cormorant Garamond","Noto Serif SC",serif;color:var(--card-accent);letter-spacing:.08em;margin-top:4px}
+
+.tl{border-collapse:collapse;table-layout:fixed;width:260px;margin:0 auto}
+.tl td{padding:2px 0;line-height:2.2;font-size:14px;vertical-align:baseline}
+.tl .tc{width:50%;text-align:right;padding-right:12px;font:500 15px/2.2 "Cormorant Garamond",serif;letter-spacing:.06em}
+.tl .te{width:50%;text-align:left;padding-left:12px}
+
+.transport{font-size:13px;color:var(--card-mute);line-height:2.2;text-align:center;max-width:300px}
+.closing{font-size:14px;color:var(--card-accent);letter-spacing:.2em;margin-top:8px}
+.s1{height:44px}.s2{height:56px}
+
+/* ── Scroll Reveal ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.22s}
+.reveal-d3{transition-delay:.34s}
+.reveal-d4{transition-delay:.46s}
+.reveal-d5{transition-delay:.58s}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <img src="p5.jpg" alt="陈容丹和刘昊昕在雪后的红墙下" width="1500" height="2250">
+  <div class="scroll-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<section class="card">
+  <p class="t reveal">Wedding Invitation</p>
+  <div class="s2"></div>
+  <p class="mute reveal reveal-d1" style="font-size:13px">诚邀您见证我们的婚礼</p>
+  <div class="s1" style="height:22px"></div>
+  <p class="names reveal reveal-d2">陈容丹<i>&amp;</i>刘昊昕</p>
+  <div class="s2"></div>
+  <p class="num date reveal reveal-d3">2027.01.02</p>
+  <p class="mute reveal reveal-d3">农历冬月廿五　星期六</p>
+  <div class="s2"></div>
+  <div class="sep reveal reveal-d4"></div>
+  <div class="s2"></div>
+
+  <p class="group-label reveal">婚礼仪式</p>
+  <p class="group-venue reveal reveal-d1">西直门教堂</p>
+  <div class="s1" style="height:28px"></div>
+  <table class="tl reveal reveal-d2">
+    <tr><td class="tc">9:30</td><td class="te">签到</td></tr>
+    <tr><td class="tc">10:00</td><td class="te">仪式开始</td></tr>
+    <tr><td class="tc">11:00</td><td class="te">仪式结束</td></tr>
+  </table>
+
+  <div class="s2"></div>
+  <div class="sep reveal"></div>
+  <div class="s2"></div>
+
+  <p class="group-label reveal">答谢宴</p>
+  <p class="group-venue reveal reveal-d1">花家怡园</p>
+  <div class="s1" style="height:28px"></div>
+  <table class="tl reveal reveal-d2">
+    <tr><td class="tc">12:00</td><td class="te">教堂发车</td></tr>
+    <tr><td class="tc">12:30</td><td class="te">开席</td></tr>
+  </table>
+
+  <div class="s2"></div>
+  <div class="sep reveal"></div>
+  <div class="s2"></div>
+
+  <p class="transport reveal">教堂至花家怡园提供大巴<br>自驾停车：教堂对面 / 花家怡园附近</p>
+  <div class="s2"></div>
+  <p class="closing reveal">期待与您相见</p>
+</section>
+
+</main>
+<script>
+// Scroll Reveal — IntersectionObserver, 零依赖
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    // 降级：直接显示
+    els.forEach(function(el){ el.classList.add('revealed'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(function(el){ io.observe(el); });
+
+  // 首屏滑动后隐藏箭头
+  var hint = document.querySelector('.scroll-hint');
+  if (hint) {
+    var once = false;
+    window.addEventListener('scroll', function(){
+      if (!once && window.scrollY > 80) {
+        once = true;
+        hint.style.transition = 'opacity .6s';
+        hint.style.opacity = '0';
+      }
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
