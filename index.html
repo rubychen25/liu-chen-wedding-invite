@@ -21,9 +21,9 @@
 <meta name="robots" content="noindex,nofollow">
 <!-- OG: 微信分享卡片 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="💒 陈容丹 & 刘昊昕 · 婚礼请柬">
+<meta property="og:title" content="刘昊昕 & 陈容丹 · 婚礼请柬">
 <meta property="og:description" content="诚邀您见证我们的婚礼 · 2027年1月2日 · 北京">
-<meta property="og:image" content="og-image.jpg">
+<meta property="og:image" content="https://rubychen25.github.io/liu-chen-wedding-invite/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta property="og:locale" content="zh_CN">
@@ -42,11 +42,10 @@ main{width:min(100%,480px);margin:0 auto}
 p{margin:0}
 .num{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:.1em}
 
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#6e2a20}
+.hero{height:100svh;min-height:560px;overflow:hidden;background:#6e2a20}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:45% 50%;display:block}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(to bottom,rgba(110,42,32,0) 0%,#6e2a20 100%);pointer-events:none}
 
-.card{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 32px;background:linear-gradient(180deg,#5e2219 0%,#6e2a20 45%,#63251c 100%);color:var(--card-ink)}
+.card{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 32px;background:var(--card-bg);color:var(--card-ink)}
 .t{font:500 14px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--card-accent);text-transform:uppercase;padding-left:.42em}
 .card .mute{color:var(--card-mute)}
 .names{font-size:22px;font-weight:400;letter-spacing:.3em;display:flex;align-items:center;justify-content:center;gap:16px}
@@ -63,25 +62,6 @@ p{margin:0}
 
 .transport{font-size:13px;color:var(--card-mute);line-height:2.2;text-align:center;max-width:300px}
 .s1{height:44px}.s2{height:56px}
-
-.reveal-item{
-  opacity:0;
-  transform:translateY(14px);
-  transition:opacity 0.7s cubic-bezier(0.22,1,0.36,1),
-              transform 0.7s cubic-bezier(0.22,1,0.36,1);
-  will-change:opacity,transform;
-}
-.reveal-item.is-revealed{
-  opacity:1;
-  transform:translateY(0);
-}
-@media (prefers-reduced-motion:reduce){
-  .reveal-item{
-    opacity:1;
-    transform:none;
-    transition:none;
-  }
-}
 </style>
 </head>
 <body>
@@ -99,7 +79,7 @@ p{margin:0}
   <p class="names">陈容丹<i>&amp;</i>刘昊昕</p>
   <div class="s2"></div>
   <p class="num date">2027.01.02</p>
-  <p class="mute">农历冬月廿五 星期六</p>
+  <p class="mute">农历冬月廿五　星期六</p>
   <div class="s2"></div>
   <div class="sep"></div>
   <div class="s2"></div>
@@ -131,61 +111,6 @@ p{margin:0}
 
   <p class="transport">教堂至花家怡园提供大巴<br>自驾停车：教堂对面 / 花家怡园附近</p>
 </section>
-
-<script>
-  (function () {
-    const card = document.querySelector('.card');
-    if (!card) return;
-
-    const targets = card.querySelectorAll(
-      'p, h1, h2, h3, tr, .item, [class*="time"], [class*="row"], [class*="title"], [class*="couple"], [class*="date"]'
-    );
-
-    const list = targets.length
-      ? Array.from(targets).filter((el) => !el.querySelector('p, h1, h2, h3, tr'))
-      : Array.from(card.children);
-
-    list.forEach((el, idx) => {
-      el.classList.add('reveal-item');
-      el.style.transitionDelay = Math.min(idx * 70, 900) + 'ms';
-    });
-
-    const revealEl = (el) => el.classList.add('is-revealed');
-
-    const checkVisible = () => {
-      const fold = window.scrollY + window.innerHeight + 40;
-      list.forEach((el) => {
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        if (top < fold) {
-          revealEl(el);
-        }
-      });
-    };
-
-    if (!('IntersectionObserver' in window)) {
-      list.forEach(revealEl);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            revealEl(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: '0px 0px 20px 0px' }
-    );
-
-    list.forEach((el) => observer.observe(el));
-
-    window.addEventListener('scroll', checkVisible, { passive: true });
-    window.addEventListener('resize', checkVisible, { passive: true });
-    setTimeout(checkVisible, 200);
-  })();
-</script>
 
 </main>
 </body>
