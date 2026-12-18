@@ -87,17 +87,28 @@ p{margin:0}
 .venue-link:active{border-color:var(--card-accent)}
 .venue-link svg{width:14px;height:14px;stroke:var(--card-accent);stroke-width:1.8;fill:none;flex-shrink:0}
 
-/* ── 穿插照片 ── */
-.photo{background:#1a0e0b;overflow:hidden}
-.photo img{width:100%;display:block;opacity:0;transform:scale(.97);transition:opacity .9s ease,transform .9s ease}
-.photo img.revealed{opacity:1;transform:scale(1)}
-.photo-pair{display:flex;gap:3px;background:#1a0e0b}
-.photo-pair .photo{flex:1;min-width:0;background:#1a0e0b}
-.photo-contain{max-height:460px;overflow:hidden}
-.photo-contain img{height:100%;object-fit:cover;object-position:center 25%}
-@media(hover:hover){
-  .photo img.revealed:hover{transform:scale(1.015);transition:transform .4s ease}
-}
+/* ── 穿插照片：保持原比例，不裁切 ── */
+.flow{background:#6e2a20;overflow:hidden}
+.fig{margin:0;opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.fig.revealed{opacity:1;transform:none}
+.fig img{display:block;width:100%;height:auto}
+.fig.frame img{outline:1px solid rgba(224,201,180,.42);outline-offset:7px}
+.bleed{width:100%}
+.w80l{width:80%;margin:0 0 0 24px}
+.w80r{width:80%;margin:0 24px 0 auto}
+.w86c{width:86%;margin:0 auto}
+.w70c{width:70%;margin:0 auto}
+.row{display:flex;align-items:center;justify-content:center;gap:22px;padding:0 24px}
+.row.rev{flex-direction:row-reverse}
+.row .fig{flex:0 0 62%;width:62%}
+.vtext{writing-mode:vertical-rl;text-orientation:upright;font-size:14px;font-weight:300;letter-spacing:.5em;line-height:1;color:var(--card-accent);opacity:0;transition:opacity 1.2s ease .5s;padding:4px 0;white-space:nowrap}
+.vtext.revealed{opacity:.95}
+.cap{font-size:13px;color:var(--card-mute);letter-spacing:.2em;line-height:2;opacity:0;transition:opacity 1s ease .3s}
+.cap.revealed{opacity:1}
+.cap.l{text-align:left;padding:0 0 0 30px;margin-top:22px}
+.cap.r{text-align:right;padding:0 30px 0 0;margin-top:22px}
+.cap.c{text-align:center;margin-top:22px}
+.gap-s{height:40px}.gap-m{height:64px}.gap-l{height:88px}
 
 /* ── 结尾 ── */
 .finale{background:linear-gradient(180deg,#1a0e0b 0%,#2a1510 40%,#3a1a14 100%);padding:48px 32px 72px;text-align:center;color:var(--card-ink)}
@@ -153,9 +164,10 @@ p{margin:0}
   <div class="s2"></div>
 </div>
 
-<!-- 照片：教堂走道 -->
-<div class="photo">
-  <img src="g1-church.jpg" alt="" width="1200" height="799" loading="lazy">
+<div class="flow">
+<div class="gap-m"></div>
+<figure class="fig bleed"><img src="g1-church.jpg" alt="" width="1200" height="799" loading="lazy"></figure>
+<div class="gap-m"></div>
 </div>
 
 <!-- ③ 婚礼仪式 -->
@@ -176,10 +188,15 @@ p{margin:0}
   <div class="s2"></div>
 </div>
 
-<!-- 照片：近距离甜笑 + 俏皮戳鼻子 -->
-<div class="photo-pair">
-  <div class="photo photo-contain"><img src="g3-closeup.jpg" alt="" width="1066" height="1600" loading="lazy"></div>
-  <div class="photo photo-contain"><img src="g4-playful.jpg" alt="" width="1200" height="799" loading="lazy" style="object-position:center 20%"></div>
+
+<div class="flow">
+<div class="gap-s"></div>
+<div class="row" style="justify-content:flex-start">
+  <figure class="fig frame"><img src="g3-closeup.jpg" alt="" width="1066" height="1600" loading="lazy"></figure>
+</div>
+<div class="gap-l"></div>
+<figure class="fig w80r"><img src="g4-playful.jpg" alt="" width="1200" height="799" loading="lazy"></figure>
+<div class="gap-m"></div>
 </div>
 
 <!-- ④ 答谢宴 -->
@@ -199,9 +216,15 @@ p{margin:0}
   <div class="s2"></div>
 </div>
 
-<!-- 照片：大笑 -->
-<div class="photo">
-  <img src="g5-laughing.jpg" alt="" width="1200" height="799" loading="lazy">
+
+<div class="flow">
+<div class="gap-s"></div>
+<div class="row" style="justify-content:flex-end">
+  <figure class="fig frame"><img src="g7-tiara.jpg" alt="" width="1066" height="1600" loading="lazy"></figure>
+</div>
+<div class="gap-l"></div>
+<figure class="fig w80l"><img src="g5-laughing.jpg" alt="" width="1200" height="799" loading="lazy"></figure>
+<div class="gap-m"></div>
 </div>
 
 <!-- ⑤ 交通提示 -->
@@ -212,20 +235,14 @@ p{margin:0}
   <div class="s2"></div>
 </div>
 
-<!-- 照片：黑白街头 -->
-<div class="photo">
-  <div class="photo-contain" style="max-height:480px"><img src="g2-bw-street.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:center 32%"></div>
-</div>
 
-<!-- 照片：持花正式 + 皇冠合影 -->
-<div class="photo-pair">
-  <div class="photo"><img src="g6-formal-bouquet.jpg" alt="" width="1200" height="799" loading="lazy"></div>
-  <div class="photo photo-contain"><img src="g7-tiara.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:center 15%"></div>
-</div>
-
-<!-- 照片：花瓣飘落（收尾） -->
-<div class="photo">
-  <img src="g8-petals.jpg" alt="" width="1200" height="799" loading="lazy">
+<div class="flow">
+<div class="gap-s"></div>
+<figure class="fig w70c frame"><img src="g2-bw-street.jpg" alt="" width="1066" height="1600" loading="lazy"></figure>
+<div class="gap-l"></div>
+<figure class="fig w86c"><img src="g6-formal-bouquet.jpg" alt="" width="1200" height="799" loading="lazy"></figure>
+<div class="gap-m"></div>
+<figure class="fig bleed"><img src="g8-petals.jpg" alt="" width="1200" height="799" loading="lazy"></figure>
 </div>
 
 <!-- ⑥ 结尾 -->
@@ -243,7 +260,7 @@ p{margin:0}
 (function(){
   // Scroll Reveal — IntersectionObserver
   var els = document.querySelectorAll('.reveal');
-  var imgs = document.querySelectorAll('.photo img');
+  var imgs = document.querySelectorAll('.fig, .vtext, .cap');
   if (!('IntersectionObserver' in window)) {
     els.forEach(function(el){ el.classList.add('revealed'); });
     imgs.forEach(function(el){ el.classList.add('revealed'); });
