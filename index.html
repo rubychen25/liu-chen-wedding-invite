@@ -52,10 +52,14 @@ p{margin:0}
 .scroll-hint svg{width:28px;height:28px;stroke:var(--card-ink);stroke-width:1.5;fill:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
 @keyframes hint-bounce{0%,100%{transform:translateX(-50%) translateY(0);opacity:.7}50%{transform:translateX(-50%) translateY(8px);opacity:.4}}
 
-/* ── 请柬卡片 ── */
-.card{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 32px;background:linear-gradient(180deg,#5e2219 0%,#6e2a20 45%,#63251c 100%);color:var(--card-ink)}
+/* ── 内容段 ── */
+.sect{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 32px;color:var(--card-ink)}
+.sect-top{padding-top:72px;background:linear-gradient(180deg,#5e2219 0%,#6e2a20 100%)}
+.sect-mid{background:#6e2a20}
+.sect-btm{padding-bottom:24px;background:linear-gradient(180deg,#6e2a20 0%,#63251c 100%)}
+
 .t{font:500 14px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--card-accent);text-transform:uppercase;padding-left:.42em}
-.card .mute{color:var(--card-mute)}
+.mute{color:var(--card-mute)}
 .names{font-size:22px;font-weight:400;letter-spacing:.3em;display:flex;align-items:center;justify-content:center;gap:16px}
 .names i{font:italic 500 20px/1 "Cormorant Garamond",serif;color:var(--card-accent);letter-spacing:0}
 .date{font-size:28px;line-height:1.4}
@@ -70,8 +74,45 @@ p{margin:0}
 .tl .te{width:50%;text-align:left;padding-left:12px}
 
 .transport{font-size:13px;color:var(--card-mute);line-height:2.2;text-align:center;max-width:300px}
-.closing{font-size:14px;color:var(--card-accent);letter-spacing:.2em;margin-top:8px}
 .s1{height:44px}.s2{height:56px}
+
+/* ── 歌词 ── */
+.lyric{font-size:15px;font-weight:300;letter-spacing:.15em;line-height:2.4;color:var(--card-ink);text-align:center}
+.lyric-q::before,.lyric-q::after{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--card-accent);opacity:.5;line-height:1}
+.lyric-q::before{content:"\201C";margin-right:4px}
+.lyric-q::after{content:"\201D";margin-left:4px}
+
+/* ── 地图链接 ── */
+.venue-link{display:inline-flex;align-items:center;gap:5px;color:var(--card-accent);text-decoration:none;border-bottom:1px solid rgba(224,201,180,.2);padding-bottom:1px;transition:border-color .3s}
+.venue-link:active{border-color:var(--card-accent)}
+.venue-link svg{width:14px;height:14px;stroke:var(--card-accent);stroke-width:1.8;fill:none;flex-shrink:0}
+
+/* ── 穿插照片 ── */
+.photo{background:#1a0e0b;overflow:hidden}
+.photo img{width:100%;display:block;opacity:0;transform:scale(.97);transition:opacity .9s ease,transform .9s ease}
+.photo img.revealed{opacity:1;transform:scale(1)}
+.photo-pair{display:flex;gap:3px;background:#1a0e0b}
+.photo-pair .photo{flex:1;min-width:0;background:#1a0e0b}
+.photo-contain{max-height:460px;overflow:hidden}
+.photo-contain img{height:100%;object-fit:cover;object-position:center 25%}
+@media(hover:hover){
+  .photo img.revealed:hover{transform:scale(1.015);transition:transform .4s ease}
+}
+
+/* ── 结尾 ── */
+.finale{background:linear-gradient(180deg,#1a0e0b 0%,#2a1510 40%,#3a1a14 100%);padding:48px 32px 72px;text-align:center;color:var(--card-ink)}
+.finale-closing{font-size:16px;font-weight:400;letter-spacing:.25em;color:var(--card-accent);margin-top:32px}
+.finale-sub{font-size:13px;color:var(--card-mute);letter-spacing:.1em;margin-top:8px}
+
+/* ── 雪花飘落特效 ── */
+.snowfall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.snowflake{position:absolute;top:-8px;width:var(--size,4px);height:var(--size,4px);background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 70%);border-radius:50%;animation:snow-fall var(--dur,8s) linear var(--delay,0s) infinite;opacity:0}
+@keyframes snow-fall{
+  0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:0}
+  10%{opacity:var(--op,.6)}
+  90%{opacity:var(--op,.6)}
+  100%{transform:translateY(calc(100svh + 10px)) translateX(var(--drift,20px)) rotate(360deg);opacity:0}
+}
 
 /* ── Scroll Reveal ── */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -86,14 +127,17 @@ p{margin:0}
 <body>
 <main>
 
+<!-- ① 首屏 -->
 <section class="hero">
   <img src="p5.jpg" alt="陈容丹和刘昊昕在雪后的红墙下" width="1500" height="2250">
   <div class="scroll-hint" aria-hidden="true">
     <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
   </div>
+  <div class="snowfall" aria-hidden="true"></div>
 </section>
 
-<section class="card">
+<!-- ② 请柬头部：标题 / 姓名 / 日期 / 歌词 -->
+<div class="sect sect-top">
   <p class="t reveal">Wedding Invitation</p>
   <div class="s2"></div>
   <p class="mute reveal reveal-d1" style="font-size:13px">诚邀您见证我们的婚礼</p>
@@ -105,45 +149,104 @@ p{margin:0}
   <div class="s2"></div>
   <div class="sep reveal reveal-d4"></div>
   <div class="s2"></div>
+  <p class="lyric lyric-q reveal">让这一刻，成为可以反复翻阅的一页</p>
+  <div class="s2"></div>
+</div>
 
+<!-- 照片：教堂走道 -->
+<div class="photo">
+  <img src="g1-church.jpg" alt="" width="1200" height="799" loading="lazy">
+</div>
+
+<!-- ③ 婚礼仪式 -->
+<div class="sect sect-mid" style="padding-top:48px">
+  <div class="sep reveal"></div>
+  <div class="s2"></div>
   <p class="group-label reveal">婚礼仪式</p>
-  <p class="group-venue reveal reveal-d1">西直门教堂</p>
+  <a class="group-venue venue-link reveal reveal-d1" href="https://uri.amap.com/search?keyword=西直门天主堂&city=北京&src=wedding" target="_blank" rel="noopener">
+    <span>西直门教堂</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+  </a>
   <div class="s1" style="height:28px"></div>
   <table class="tl reveal reveal-d2">
     <tr><td class="tc">9:30</td><td class="te">签到</td></tr>
     <tr><td class="tc">10:00</td><td class="te">仪式开始</td></tr>
     <tr><td class="tc">11:00</td><td class="te">仪式结束</td></tr>
   </table>
-
   <div class="s2"></div>
+</div>
+
+<!-- 照片：近距离甜笑 + 俏皮戳鼻子 -->
+<div class="photo-pair">
+  <div class="photo photo-contain"><img src="g3-closeup.jpg" alt="" width="1066" height="1600" loading="lazy"></div>
+  <div class="photo photo-contain"><img src="g4-playful.jpg" alt="" width="1200" height="799" loading="lazy" style="object-position:center 20%"></div>
+</div>
+
+<!-- ④ 答谢宴 -->
+<div class="sect sect-mid" style="padding-top:48px">
   <div class="sep reveal"></div>
   <div class="s2"></div>
-
   <p class="group-label reveal">答谢宴</p>
-  <p class="group-venue reveal reveal-d1">花家怡园</p>
+  <a class="group-venue venue-link reveal reveal-d1" href="https://uri.amap.com/search?keyword=花家怡园&city=北京&src=wedding" target="_blank" rel="noopener">
+    <span>花家怡园</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+  </a>
   <div class="s1" style="height:28px"></div>
   <table class="tl reveal reveal-d2">
     <tr><td class="tc">12:00</td><td class="te">教堂发车</td></tr>
     <tr><td class="tc">12:30</td><td class="te">开席</td></tr>
   </table>
-
   <div class="s2"></div>
+</div>
+
+<!-- 照片：大笑 -->
+<div class="photo">
+  <img src="g5-laughing.jpg" alt="" width="1200" height="799" loading="lazy">
+</div>
+
+<!-- ⑤ 交通提示 -->
+<div class="sect sect-btm" style="padding-top:48px">
   <div class="sep reveal"></div>
   <div class="s2"></div>
-
   <p class="transport reveal">教堂至花家怡园提供大巴<br>自驾停车：教堂对面 / 花家怡园附近</p>
   <div class="s2"></div>
-  <p class="closing reveal">期待与您相见</p>
+</div>
+
+<!-- 照片：黑白街头 -->
+<div class="photo">
+  <div class="photo-contain" style="max-height:480px"><img src="g2-bw-street.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:center 32%"></div>
+</div>
+
+<!-- 照片：持花正式 + 皇冠合影 -->
+<div class="photo-pair">
+  <div class="photo"><img src="g6-formal-bouquet.jpg" alt="" width="1200" height="799" loading="lazy"></div>
+  <div class="photo photo-contain"><img src="g7-tiara.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:center 15%"></div>
+</div>
+
+<!-- 照片：花瓣飘落（收尾） -->
+<div class="photo">
+  <img src="g8-petals.jpg" alt="" width="1200" height="799" loading="lazy">
+</div>
+
+<!-- ⑥ 结尾 -->
+<section class="finale">
+  <div class="sep reveal" style="margin-bottom:40px"></div>
+  <p class="lyric lyric-q reveal" style="line-height:2.2">愿我们共同书写的每一刻</p>
+  <p class="lyric reveal reveal-d1" style="line-height:2.2;margin-top:-4px">都成为可以反复翻阅、永远珍藏的一页</p>
+  <div style="height:40px"></div>
+  <p class="finale-closing reveal">期待与您共同见证</p>
+  <p class="finale-sub reveal reveal-d1">陈容丹 & 刘昊昕</p>
 </section>
 
 </main>
 <script>
-// Scroll Reveal — IntersectionObserver, 零依赖
 (function(){
+  // Scroll Reveal — IntersectionObserver
   var els = document.querySelectorAll('.reveal');
+  var imgs = document.querySelectorAll('.photo img');
   if (!('IntersectionObserver' in window)) {
-    // 降级：直接显示
     els.forEach(function(el){ el.classList.add('revealed'); });
+    imgs.forEach(function(el){ el.classList.add('revealed'); });
     return;
   }
   var io = new IntersectionObserver(function(entries){
@@ -153,8 +256,26 @@ p{margin:0}
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
   els.forEach(function(el){ io.observe(el); });
+  imgs.forEach(function(el){ io.observe(el); });
+
+  // 生成雪花
+  var sf = document.querySelector('.snowfall');
+  if (sf) {
+    for (var i = 0; i < 28; i++) {
+      var s = document.createElement('div');
+      s.className = 'snowflake';
+      var size = 2 + Math.random() * 5;
+      s.style.setProperty('--size', size + 'px');
+      s.style.setProperty('--dur', (6 + Math.random() * 10) + 's');
+      s.style.setProperty('--delay', (Math.random() * 8) + 's');
+      s.style.setProperty('--drift', (-30 + Math.random() * 60) + 'px');
+      s.style.setProperty('--op', (0.3 + Math.random() * 0.5).toFixed(2));
+      s.style.left = (Math.random() * 100) + '%';
+      sf.appendChild(s);
+    }
+  }
 
   // 首屏滑动后隐藏箭头
   var hint = document.querySelector('.scroll-hint');
